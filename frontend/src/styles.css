@@ -1,0 +1,6 @@
+body { background: #f4f7fb; }
+.card { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.stat-card .value { font-size: 2rem; font-weight: 600; }
+.table td, .table th { vertical-align: middle; }
+.badge-status { font-size: .75rem; }
+.form-error { color: #dc3545; font-size: .8rem; }

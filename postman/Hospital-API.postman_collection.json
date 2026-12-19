@@ -1,0 +1,770 @@
+{
+  "info": {
+    "name": "Hospital Appointment API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"Dermatology\",\n  \"departmentCode\": \"DERM\",\n  \"location\": \"Block C, First Floor\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create duplicate code (expect 409)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"Duplicate\",\n  \"departmentCode\": \"DERM\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List / search departments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/departments?search=derm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "derm"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Get department by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/departments/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Update department",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/departments/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "1"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"General Medicine\",\n  \"departmentCode\": \"GEN\",\n  \"location\": \"Block A, Ground Floor\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete department",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/departments/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "5"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "Create doctor",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/doctors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorCode\": \"DOC005\",\n  \"fullName\": \"Dr. Kavya Hegde\",\n  \"qualification\": \"MBBS, MD Dermatology\",\n  \"phone\": \"9845056789\",\n  \"email\": \"kavya.hegde@clinic.test\",\n  \"department\": {\n    \"departmentId\": 5\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Invalid doctor (expect 400)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/doctors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorCode\": \"\",\n  \"fullName\": \"\",\n  \"qualification\": \"\",\n  \"phone\": \"123\",\n  \"department\": {\n    \"departmentId\": 1\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "List doctors by department",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/doctors?departmentId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors"
+              ],
+              "query": [
+                {
+                  "key": "departmentId",
+                  "value": "1"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Get doctor by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/doctors/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Update doctor",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/doctors/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                "1"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorCode\": \"DOC001\",\n  \"fullName\": \"Dr. Anitha Rao\",\n  \"qualification\": \"MBBS, MD (General Medicine)\",\n  \"phone\": \"9845012345\",\n  \"email\": \"anitha.rao@clinic.test\",\n  \"department\": {\n    \"departmentId\": 1\n  },\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete / deactivate doctor",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/doctors/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Register patient",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientCode\": \"PAT004\",\n  \"fullName\": \"Sneha Patil\",\n  \"dateOfBirth\": \"1998-07-15\",\n  \"gender\": \"FEMALE\",\n  \"phone\": \"9900445566\",\n  \"email\": \"sneha@mail.test\",\n  \"address\": \"Malleswaram, Bengaluru\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Invalid patient (expect 400)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientCode\": \"P\",\n  \"fullName\": \"\",\n  \"dateOfBirth\": \"2099-01-01\",\n  \"gender\": \"X\",\n  \"phone\": \"12\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search patients",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/patients?search=kiran",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "kiran"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Get patient by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/patients/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Patient appointment history",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/patients/1/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "1",
+                "appointments"
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Update patient",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/patients/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "1"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientCode\": \"PAT001\",\n  \"fullName\": \"Kiran Gowda\",\n  \"dateOfBirth\": \"1990-05-12\",\n  \"gender\": \"MALE\",\n  \"phone\": \"9900112299\",\n  \"email\": \"kiran@mail.test\",\n  \"address\": \"Basavanagudi, Bengaluru\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete / deactivate patient",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/patients/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Availability Slots",
+      "item": [
+        {
+          "name": "Create slot",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/availability-slots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "availability-slots"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": {\n    \"doctorId\": 1\n  },\n  \"slotDate\": \"2026-12-20\",\n  \"startTime\": \"10:00:00\",\n  \"endTime\": \"10:30:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Overlapping slot (expect 409)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/availability-slots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "availability-slots"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": {\n    \"doctorId\": 1\n  },\n  \"slotDate\": \"2026-12-20\",\n  \"startTime\": \"10:15:00\",\n  \"endTime\": \"10:45:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List free slots of doctor",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/availability-slots?doctorId=1&status=AVAILABLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "availability-slots"
+              ],
+              "query": [
+                {
+                  "key": "doctorId",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "AVAILABLE"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Get slot by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/availability-slots/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "availability-slots",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Update / block slot",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/availability-slots/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "availability-slots",
+                "3"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": {\n    \"doctorId\": 1\n  },\n  \"slotDate\": \"2026-12-20\",\n  \"startTime\": \"11:00:00\",\n  \"endTime\": \"11:30:00\",\n  \"slotStatus\": \"BLOCKED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete slot",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/availability-slots/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "availability-slots",
+                "3"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Book appointment",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 3,\n  \"slotId\": 2,\n  \"reasonForVisit\": \"Headache\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Double booking same slot (expect 409)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 2,\n  \"slotId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Today's appointments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appointments?date=2026-12-14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-14"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Get appointment by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/appointments/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "Update reason",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/appointments/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "1"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reasonForVisit\": \"Fever, cold and cough\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reschedule (old slot released)",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/appointments/1/reschedule",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "1",
+                "reschedule"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newSlotId\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel appointment (slot released)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/appointments/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "1"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard",
+                "summary"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}
